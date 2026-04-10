@@ -15,7 +15,7 @@
 			</span>
         {{/if}}
     </div>
-    <div class="card aftags-container {{#if invalid}}border-danger{{/if}}">
+    <div class="card aftags-container {{#if invalid}}border-danger{{else}}border-0{{/if}}">
         <table class="table">
             <tbody>
             <tr>
@@ -30,7 +30,7 @@
                                               maxlength="{{maxLength}}"
                                               autofocus data-index="{{@index}}">{{this}}</textarea>
                                     <div class="input-group-append">
-                                        <button id="aftags-input-applybutton" type="button" class="btn btn-success">
+                                        <button type="button" class="btn btn-success aftags-input-applybutton">
                                             &#x2714;
                                         </button>
                                     </div>
@@ -60,14 +60,14 @@
                                               maxlength="{{maxLength}}"
                                               autofocus data-index="-1" rows="1"></textarea>
                                     <div class="input-group-append">
-                                        <button id="aftags-input-applybutton"
+                                        <button
                                                 disabled="{{#if limitsExceeded}}disabled{{/if}}"
-                                                type="button" class="btn btn-success">+
+                                                type="button" class="btn btn-success aftags-input-applybutton">+
                                         </button>
                                     </div>
                                 </div>
                             {{else}}
-                                <button id="aftags-input-add-tag-button" class="btn btn-block btn-success">
+                                <button class="btn btn-block btn-success aftags-input-add-tag-button">
                                     <strong>+</strong>
                                     <span>{{placeholder}}</span>
                                 </button>
@@ -106,5 +106,5 @@
 
 
     <!-- autoform related field-->
-    <input type="hidden" id="afTags-hiddenInput" data-schema-key="{{dataSchemaKey}}"/>
+    <input type="text" class="afTags-hiddenInput d-none" data-schema-key="{{dataSchemaKey}}"/>
 </template>

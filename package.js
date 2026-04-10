@@ -2,7 +2,7 @@
 
 Package.describe({
   name: 'jkuester:autoform-tags',
-  version: '2.1.1',
+  version: '3.0.0',
   // Brief, one-line summary of the package.
   summary: 'Provides a form field to enter tags.',
   // URL to the Git repository containing the source code for this package.
@@ -13,19 +13,20 @@ Package.describe({
 })
 
 Package.onUse(function (api) {
-  api.versionsFrom(['1.6', '2.3'])
+  api.versionsFrom(['1.6', '2.3', '3.0'])
 
   api.use([
     'ecmascript',
     'reactive-dict',
-    'templating@1.3.2',
-    'aldeed:autoform@6.0.0 || 7.0.0'
+    'templating@1.3.4',
+    'aldeed:autoform@6.0.0 || 7.0.0 || 8.0.0'
   ])
 
   api.mainModule('dynamic.js', 'client')
 })
 
 Package.onTest(function (api) {
+  api.versionsFrom(['1.6', '2.3', '3.0'])
   api.use('ecmascript')
   api.use('tinytest')
   api.use('jkuester:autoform-tags')
