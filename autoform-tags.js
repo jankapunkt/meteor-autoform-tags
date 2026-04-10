@@ -43,6 +43,8 @@ Template.afTags.onCreated(function () {
       })
     }
 
+    instance.state.set('classNames', atts.class)
+
     // length of overall tags defined by
     // minCount: minimum required number
     // maxCount: maximum allowed number
@@ -80,7 +82,7 @@ Template.afTags.onRendered(function () {
   if (currentValue.length === 0 && dataValue.length > 0) {
     instance.state.set('value', dataValue)
     const stringValue = JSON.stringify(dataValue)
-    instance.$('#afTags-hiddenInput').val(stringValue)
+    instance.$('.afTags-hiddenInput').val(stringValue)
   }
 
   instance.autorun(() => {
@@ -97,6 +99,9 @@ Template.afTags.onDestroyed(function () {
 })
 
 Template.afTags.helpers({
+  classNames () {
+    return Template.instance().state.get('classNames')
+  },
   loadComplete () {
     return Template.instance().state.get('loadComplete')
   },
@@ -216,9 +221,11 @@ function applyInput ({ templateInstance }) {
     value.splice(index, 0, tag)
   }
 
-  templateInstance.$('#afTags-hiddenInput').val(JSON.stringify(value))
-  templateInstance.state.set('value', value)
-  templateInstance.state.set('target', null)
+  const val = JSON.stringify(value)
+  const $input = templateInstance.$('.afTags-hiddenInput')
+  $input.val(val)
+  $input.trigger('input', value)
+  templateInstance.state.set({ value, target: null })
   input.val('')
 
   setTimeout(() => {
@@ -259,14 +266,14 @@ Template.afTags.events({
       templateInstance.state.set('double', -1)
     }
   },
-  'click/touchstart #aftags-input-add-tag-button' (event, templateInstance) {
+  'click/touchstart .aftags-input-add-tag-button' (event, templateInstance) {
     event.preventDefault()
     if (templateInstance.data.atts.min) {
       templateInstance.state.set('limitsExceeded', true)
     }
     templateInstance.state.set('editMode', true)
   },
-  'mousedown/touchstart #aftags-input-applybutton' (event, templateInstance) {
+  'mousedown/touchstart .aftags-input-applybutton' (event, templateInstance) {
     event.stopPropagation()
     event.preventDefault()
     applyInput({ templateInstance })
@@ -344,12 +351,16 @@ Template.afTags.events({
       templateInstance.state.set('double', -1)
     }
 
+    input.blur()
+
     const value = templateInstance.state.get('value')
     value.splice(index, 1)
 
-    templateInstance.$('#afTags-hiddenInput').val(JSON.stringify(value))
+    const $input = templateInstance.$('.afTags-hiddenInput')
+    $input.val(JSON.stringify(value))
     templateInstance.state.set('value', value)
-    input.blur()
+
+    $input.trigger('input', value)
   },
 
   'mousedown/touchstart .aftags-tag' (event, templateInstance) {
@@ -379,7 +390,7 @@ Template.afTags.events({
 
     value.push(target)
     input.val('')
-    templateInstance.$('#afTags-hiddenInput').val(JSON.stringify(value))
+    templateInstance.$('.afTags-hiddenInput').val(JSON.stringify(value))
 
     setTimeout(() => {
       templateInstance.state.set({
